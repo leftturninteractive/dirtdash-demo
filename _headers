@@ -1,0 +1,6 @@
+/*.wasm
+  Content-Type: application/wasm
+/*.glb
+  Content-Type: model/gltf-binary
+/*.js
+  Content-Type: text/javascript

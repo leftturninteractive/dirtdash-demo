@@ -1,0 +1,2 @@
+/* Dirt Dash web demo. Copyright (c) 2026 Dirt Dash. All rights reserved. Not for reuse or redistribution. */
+export const b2FarmBarnNightLit={box:[6.2,4.17,6.002],anchor:true,tex:"b2FarmBarnNightLit.png",pos:[0,0,.001,.001,0,0,0,0,0,-3.1,3.58,6.002,3.1,3.58,6.002,3.1,4.17,6.002,-3.1,4.17,6.002],nrm:[0,1,0,0,1,0,0,1,0,0,0,1,0,0,1,0,0,1,0,0,1],uv:[.75781,.75781,.75781,.75781,.75781,.75781,.03906,.17969,.9375,.17969,.9375,.03906,.03906,.03906],idx:[0,1,2,3,4,5,3,5,6]};

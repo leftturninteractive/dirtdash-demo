@@ -1,0 +1,2 @@
+/* Dirt Dash web demo. Copyright (c) 2026 Dirt Dash. All rights reserved. Not for reuse or redistribution. */
+(function(){var o=document.documentElement;window.__i18nBoot=!0;var e="";try{e=new URLSearchParams(location.search).get("lang")||localStorage.getItem("sr2.lang")||""}catch{}if(!e){var t=navigator.languages&&navigator.languages[0]||navigator.language||"en";e=String(t).toLowerCase().split("-")[0]}var n=document.currentScript,r=n&&n.src||location.href;if(0){var c;if(window.fetch&&/^[a-z]{2,3}$/.test(e))var i}})();

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Dirt Dash web demo. Copyright (c) 2026 Dirt Dash. All rights reserved. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dirt Dash Demo</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="social.css">
+<style>html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:var(--f-body);overflow:hidden}#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 55%}#scrim{position:fixed;inset:0;background:linear-gradient(to left,#090806f0,#090806e0 36%,#0b0a088c 62%,#0d0c0900)}#menu{position:fixed;top:0;bottom:0;right:0;width:clamp(320px,34vw,520px);box-sizing:border-box;padding:clamp(14px,3vh,36px) clamp(18px,3vw,44px);display:flex;flex-direction:column;gap:9px;overflow:auto}#logo{width:min(100%,250px);height:auto;display:block}.lede{margin:0;color:var(--paper-2);font-size:15px}h2{margin:0 0 6px;font-family:var(--f-head);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}section{background:#16140fd1;padding:9px 12px}.blurb{margin:6px 0 0;color:var(--paper-2);font-size:13px;line-height:1.35}.keys{margin:0;color:var(--paper-3);font-size:13px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sx-btn{text-decoration:none;cursor:pointer}.sx-btn.ks{background:var(--rust);color:var(--ink);clip-path:var(--chamfer);padding-right:22px}.sx-btn.ks:hover{background:#ec8a5c}#play{min-width:150px}#end{position:fixed;inset:0;display:grid;place-items:center;background:#090806db;z-index:5}#end[hidden]{display:none}#end .card{width:min(92vw,620px);background:var(--ink-2);padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:14px;clip-path:var(--chamfer)}#end .card img{width:min(100%,320px)}#end h1{margin:0;font-family:var(--f-stencil);font-size:clamp(30px,5vw,46px);letter-spacing:.03em;text-transform:uppercase;color:var(--sand)}#end p{margin:0;color:var(--paper-2);font-size:16px;line-height:1.45}#end .sx-btn{min-height:48px;font-size:22px}@media (max-width: 760px){#menu{width:100%}#scrim{background:#090806d1}}#dashmas{background:var(--ink-4)}#dashmas h2{color:var(--rust);font-size:14px}.dmTitle{margin:0;font-family:var(--f-stencil);font-size:24px;letter-spacing:.03em;text-transform:uppercase;color:var(--sand-hi)}.sx-btn.su{background:var(--ink-4);color:var(--sand)}.sx-btn.su:hover{background:var(--ink-5)}#end .dmNext{font-size:14px;color:var(--paper-3)}</style>
+</head>
+<body>
+<img id="bg" src="ui/bg/truck-dune.jpg" alt="">
+<div id="scrim"></div>
+<main id="menu">
+  <img id="logo" src="logo_gold.svg" alt="Dirt Dash">
+  <p class="lede">Playable demo. One map, three machines, no sign in.</p>
+  <section id="dashmas" hidden>
+    <h2 id="dmDay"></h2>
+    <p class="dmTitle" id="dmTitle"></p>
+    <p class="blurb" id="dmHint"></p>
+  </section>
+  <section>
+    <h2>Mode</h2>
+    <div class="sx-seg" id="modes">
+      <button data-v="joyride" aria-pressed="true">Free Roam</button>
+      <button data-v="checkpoint" aria-pressed="false">Checkpoint Race vs AI</button>
+    </div>
+    <p class="blurb" id="modeBlurb"></p>
+  </section>
+  <section>
+    <h2>Vehicle</h2>
+    <div class="sx-seg" id="cars">
+      <button data-v="rally" aria-pressed="true">Rally Car</button>
+      <button data-v="trophy" aria-pressed="false">Trophy Truck</button>
+      <button data-v="megatruck" aria-pressed="false">Mega Truck</button>
+    </div>
+  </section>
+  <section>
+    <h2>Graphics</h2>
+    <div class="sx-seg" id="quality">
+      <button data-v="low" aria-pressed="true">Low, fastest</button>
+      <button data-v="high" aria-pressed="false">High</button>
+    </div>
+  </section>
+  <p class="keys">Drive with W A S D or the arrow keys. Map: Desert Basin.</p>
+  <div class="row">
+    <button class="sx-btn primary" id="play">Play</button>
+  </div>
+  <div class="row">
+    <a class="sx-btn ks" data-ks target="_blank" rel="noopener">Follow on Kickstarter</a>
+    <a class="sx-btn su" data-su target="_blank" rel="noopener">Get Dashmas updates</a>
+  </div>
+</main>
+<div id="end" hidden>
+  <div class="card">
+    <img src="logo_gold.svg" alt="Dirt Dash">
+    <h1>Back us on Kickstarter</h1>
+    <p>Thanks for playing. The full game has ten chapters of story, more maps, more machines and races with your friends. Help us finish it.</p>
+    <div class="row">
+      <a class="sx-btn primary" data-ks target="_blank" rel="noopener">Follow on Kickstarter</a>
+      <a class="sx-btn su" data-su target="_blank" rel="noopener">Get Dashmas updates</a>
+    </div>
+    <p class="dmNext" id="endNext"></p>
+    <div class="row">
+      <button class="sx-btn" id="again">Play again</button>
+    </div>
+  </div>
+</div>
+<script>(()=>{var x="2026-12-16",w={1:{id:"hiddenCamp",kind:"props",title:"The hidden camp",hint:"Somebody made camp out past the start line. Drive ahead and find the fire.",props:[{kind:"campfireRing",dx:40,dz:0},{kind:"campChair",dx:42.5,dz:2,yaw:2.4},{kind:"campChair",dx:42.5,dz:-2,yaw:.7},{kind:"hayBale",dx:37,dz:3.5,yaw:.3},{kind:"hayBale",dx:37,dz:-3.5,yaw:-.3}]},2:{id:"goldenHour",kind:"world",title:"Golden hour",hint:"The sun is going down over the basin today. Every drive is at dusk.",time:"dusk"},3:{id:"goldRally",kind:"paint",title:"Gold rush",hint:"The Rally Car comes in solid gold today. Pick it and take it out.",car:"rally",fit:{paintBody:"gold"}}},k=864e5,D=t=>new Date(t.getFullYear(),t.getMonth(),t.getDate()).getTime();function p(t=new Date){let[a,i,e]=x.split("-").map(Number),o=Math.round((D(t)-new Date(a,i-1,e).getTime())/k)+1;return o>0?o:0}var h=t=>w[t]||null,b="dd.dashmas.day";function y(t,a,i){try{sessionStorage.setItem(b,String(t))}catch{}let e=h(t),o={};if(e&&e.kind==="world"){let d=c=>c.charAt(0).toUpperCase()+c.slice(1);e.time&&(a.time=e.time,a.timeLabel=d(e.time)),e.condition&&(a.condition=e.condition,a.conditionLabel=d(e.condition))}e&&e.kind==="paint"&&e.car===i&&(o={[i]:{...e.fit}});try{localStorage.setItem("sr2.loadout",JSON.stringify(o))}catch{}return a}var v="https://www.kickstarter.com/projects/leftturninteractive/dirtdash",I="https://www.kickstarter.com/projects/leftturninteractive/dirtdash",R="basin",u={low:"dpr=0.75&dynres=1&shadows=0&ddgrass=0&farfix=0",high:""},f={joyride:"No objective. Drive, jump and knock things over across the whole basin.",checkpoint:"Race three AI drivers through the gates. First through the last gate wins."},A=["Kest","Ordy","Halloran"],g=["rally","trophy","megatruck"],s=t=>document.getElementById(t),r=(()=>{try{return JSON.parse(localStorage.getItem("dd.demo")||"{}")}catch{return{}}})(),n={mode:r.mode in f?r.mode:"joyride",car:g.includes(r.car)?r.car:"rally",quality:r.quality in u?r.quality:"low"};function m(t,a){let i=s(t),e=()=>{for(let o of i.children)o.setAttribute("aria-pressed",String(o.dataset.v===n[a]));a==="mode"&&(s("modeBlurb").textContent=f[n.mode])};i.addEventListener("click",o=>{let d=o.target.closest("button");if(d){n[a]=d.dataset.v,e();try{localStorage.setItem("dd.demo",JSON.stringify(n))}catch{}}}),e()}m("modes","mode");m("cars","car");m("quality","quality");for(let t of document.querySelectorAll("[data-ks]"))t.href=v;for(let t of document.querySelectorAll("[data-su]"))t.href=I;var l=p();{let t=h(l),a=s("dashmas");l>0&&(a.hidden=!1,s("dmDay").textContent="Dashmas day "+l,s("dmTitle").textContent=t?t.title:"More soon",s("dmHint").textContent=t?t.hint:"Today's surprise is still being wrapped. Come back tomorrow."),s("endNext").textContent="A new Dashmas surprise lands in the demo every day. Sign up and we will tell you when."}function L(){let t=n.mode==="checkpoint",a=[{name:"You",key:null,team:"A"}];t&&A.forEach((o,d)=>a.push({name:o,key:g.filter(c=>c!==n.car).concat(n.car)[d%3],team:"A"}));let i={solo:!0,teach:!1,aiv2:!0,mode:n.mode,selected:n.car,condition:"clear",time:"day",roster:a,mapLabel:"Desert Basin",modeLabel:t?"Checkpoint Race":"Free Roam",conditionLabel:"Clear",timeLabel:"Day"};y(l,i,n.car);try{sessionStorage.setItem("sr2.launch",JSON.stringify(i)),sessionStorage.setItem("dd.demo.played","1")}catch{}let e=u[n.quality];location.href="play.html?launch=1&map="+R+(e?"&"+e:"")}s("play").addEventListener("click",L);s("again").addEventListener("click",()=>{s("end").hidden=!0});var S=/[?&]end=1/.test(location.search);try{sessionStorage.getItem("dd.demo.played")&&(S=!0,sessionStorage.removeItem("dd.demo.played"))}catch{}S&&(s("end").hidden=!1);/[?&]end=1/.test(location.search)&&history.replaceState(null,"","index.html");})();</script>
+</body>
+</html>
