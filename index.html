@@ -128,16 +128,16 @@ footer p { margin: 4px 0; }
     <img class="logo" src="hp/img/logo.webp" alt="Dirt Dash" width="900" height="344">
     <p class="kicker">Kickstarter launches 25 December</p>
     <h1>Dashmas is coming</h1>
-    <p class="lede">A new challenge every day until our Kickstarter launches on 25 December. Complete them all to unlock a special vehicle at launch.</p>
+    <p class="lede">I&#39;m building Dirt Dash solo. Starting 18 December, a new challenge every day until the Kickstarter launches on 25 December. Complete them all to unlock a special vehicle at launch.</p>
 
     <div class="count" id="count">
-      <h2 id="cHead">Next Dashmas unlock in</h2>
+      <h2 id="cHead">Dashmas Day 1 starts in</h2>
       <div class="clock" aria-live="off">
         <div><b id="cH">00</b><span>Hours</span></div>
         <div><b id="cM">00</b><span>Minutes</span></div>
         <div><b id="cS">00</b><span>Seconds</span></div>
       </div>
-      <p id="cNote">A new challenge unlocks every night at midnight US Eastern.</p>
+      <p id="cNote">18 December at 4 PM Central. Free to play in your browser.</p>
     </div>
 
     <div class="cta">
@@ -207,17 +207,15 @@ footer p { margin: 4px 0; }
     return { y: o.year, mo: o.month, d: o.day, h: o.hour % 24, m: o.minute, s: o.second };
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var LAUNCH = Date.UTC(2026, 11, 18, 22, 0, 0); /* 18 Dec 2026, 4 PM Central */
   function tick() {
-    var t = ny();
-    var launched = t.y > 2026 || (t.y === 2026 && t.mo === 12 && t.d >= 25);
-    if (launched) {
-      document.getElementById('cHead').textContent = 'The Kickstarter is live';
-      document.getElementById('cNote').textContent = 'Back Dirt Dash and claim your Dashmas vehicle.';
+    var left = Math.floor((LAUNCH - Date.now()) / 1000);
+    if (left <= 0) {
+      document.getElementById('cHead').textContent = 'Dashmas is live';
+      document.getElementById('cNote').innerHTML = '<a href="demo.html">Play Day 1 now</a>';
       document.querySelector('.clock').style.display = 'none';
       return;
     }
-    var left = 86400 - (t.h * 3600 + t.m * 60 + t.s);
-    if (t.mo === 12 && t.d === 24) document.getElementById('cHead').textContent = 'Kickstarter launches in';
     H.textContent = pad(Math.floor(left / 3600)); M.textContent = pad(Math.floor(left % 3600 / 60)); S.textContent = pad(left % 60);
     setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
   }
