@@ -1,0 +1,2 @@
+/* Dirt Dash web demo. Copyright (c) 2026 Dirt Dash. All rights reserved. Not for reuse or redistribution. */
+export const b2WestChurchNightLit={box:[3.1,5.29,8.092],anchor:true,tex:"b2WestChurchNightLit.png",pos:[0,0,.001,.001,0,0,0,0,0,-1.55,4.26,8.092,1.55,4.26,8.092,1.55,5.29,8.092,-1.55,5.29,8.092],nrm:[0,1,0,0,1,0,0,1,0,0,0,1,0,0,1,0,0,1,0,0,1],uv:[.75781,.75781,.75781,.75781,.75781,.75781,.03906,.17969,.46094,.17969,.46094,.03906,.03906,.03906],idx:[0,1,2,3,4,5,3,5,6]};
