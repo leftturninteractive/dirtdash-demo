@@ -1,1 +1,26 @@
-{"race": ["race02", "race08", "race10"], "menu": [], "musicOnByDefault": true, "saved": "2026-12-18T15:30:23.761905Z"}
+{
+  "race": [
+    "race01",
+    "race02",
+    "race03",
+    "race04",
+    "race05",
+    "race06",
+    "race07",
+    "race08",
+    "race09",
+    "race10",
+    "race11",
+    "race12",
+    "race13",
+    "race14",
+    "race15",
+    "race16",
+    "race17",
+    "race18",
+    "race19"
+  ],
+  "menu": [],
+  "musicOnByDefault": true,
+  "saved": "2026-12-18T15:30:23.761905Z"
+}
