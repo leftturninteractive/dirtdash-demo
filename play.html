@@ -1082,7 +1082,7 @@
   <span id="netMsg">Connection unstable</span>
 </div>
 <div id="err" class="hidden"><pre id="errMsg"></pre></div>
-<script type="module" src="game.js"></script>
+<script type="module" src="game.js?v=d6r3"></script>
 <script>(function(){var n={rally:151.2,trophy:140.3,megatruck:133.2},o="rally";try{var a=JSON.parse(sessionStorage.getItem("sr2.launch")||"null");a&&a.selected&&(o=a.selected)}catch{}var l=n[o]||n.rally;if(!l||!window.PerformanceObserver)return;var c=0,e=null,s=0;try{new PerformanceObserver(function(t){t.getEntries().forEach(function(r){/\/audio\/(race|menu)-stems-|\.html(\?|$)/.test(r.name)||(c+=r.decodedBodySize||0)})}).observe({type:"resource",buffered:!0})}catch{return}function i(){var t=window.__sr2Load;if(t&&t.state&&t.state().done){e&&e.remove(),clearInterval(s);return}var r=document.getElementById("loadNote");!r||!r.parentNode||(e||(e=document.createElement("span"),e.className="num",e.style.marginLeft="0.9em",e.style.opacity="0.8",r.parentNode.appendChild(e)),e.textContent=Math.min(99,Math.floor(c/1e6/l*100))+"%")}s=setInterval(i,500)})();</script>
 </body>
 </html>
