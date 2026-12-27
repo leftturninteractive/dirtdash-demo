@@ -1,0 +1,134 @@
+{
+ "agent": [
+  {
+   "id": "red_flannel",
+   "label": "Red Flannel",
+   "hex": "#6d2f30"
+  },
+  {
+   "id": "blue_navy",
+   "label": "Blue Navy",
+   "hex": "#2d5b78"
+  },
+  {
+   "id": "green_black",
+   "label": "Green Black",
+   "hex": "#456f4e"
+  },
+  {
+   "id": "red_orange",
+   "label": "Red Orange",
+   "hex": "#6d2f30"
+  }
+ ],
+ "ryder": [
+  {
+   "id": "default",
+   "label": "Black Blue",
+   "hex": "#285b9c"
+  },
+  {
+   "id": "red_white",
+   "label": "Red White",
+   "hex": "#d24f43"
+  },
+  {
+   "id": "orange_grey",
+   "label": "Orange Grey",
+   "hex": "#d48c52"
+  },
+  {
+   "id": "green_black",
+   "label": "Green Black",
+   "hex": "#5c9f47"
+  }
+ ],
+ "silas": [
+  {
+   "id": "red_crown",
+   "label": "Red Crown",
+   "hex": "#671e1e"
+  },
+  {
+   "id": "navy",
+   "label": "Navy",
+   "hex": "#343c4f"
+  },
+  {
+   "id": "charcoal",
+   "label": "Charcoal",
+   "hex": "#4d4c4d"
+  },
+  {
+   "id": "black_gold",
+   "label": "Black Gold",
+   "hex": "#3a4961"
+  }
+ ],
+ "dez": [
+  {
+   "id": "default",
+   "label": "Workshop Brown",
+   "hex": "#92603b"
+  },
+  {
+   "id": "black_yellow",
+   "label": "Black Yellow",
+   "hex": "#645d5a"
+  },
+  {
+   "id": "navy_red",
+   "label": "Navy Red",
+   "hex": "#4a6675"
+  },
+  {
+   "id": "olive_sand",
+   "label": "Olive Sand",
+   "hex": "#7f8662"
+  }
+ ],
+ "sera": [
+  {
+   "id": "default",
+   "label": "Navy White",
+   "hex": "#414662"
+  },
+  {
+   "id": "black_gold",
+   "label": "Black Gold",
+   "hex": "#4a4a4b"
+  },
+  {
+   "id": "green_orange",
+   "label": "Green Orange",
+   "hex": "#496450"
+  },
+  {
+   "id": "red_navy",
+   "label": "Red Navy",
+   "hex": "#6e4846"
+  }
+ ],
+ "twins": [
+  {
+   "id": "twin1",
+   "label": "Twin 1",
+   "hex": "#852923"
+  },
+  {
+   "id": "twin2",
+   "label": "Twin 2",
+   "hex": "#842a23"
+  },
+  {
+   "id": "olive",
+   "label": "Olive",
+   "hex": "#4f5344"
+  },
+  {
+   "id": "desert",
+   "label": "Desert",
+   "hex": "#b5a691"
+  }
+ ]
+}
