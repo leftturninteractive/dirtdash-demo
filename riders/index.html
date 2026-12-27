@@ -22,8 +22,9 @@
   .rider img{position:absolute;inset:0;height:100%;width:auto;left:50%;transform:translateX(-50%);transition:opacity .45s ease;
              filter:drop-shadow(-5vh 1.5vh 3vh rgba(0,0,0,.35))}
   .tag{position:absolute;left:3vw;bottom:24vh;width:24vw;z-index:3}
+  .tag b{display:inline-block;font:800 1.5vh "Barlow Semi Condensed";letter-spacing:.12em;text-transform:uppercase;background:var(--hi);color:var(--ink);padding:.6vh 1.4vh;border-radius:99px;margin-bottom:1.4vh;transition:background var(--t),color var(--t)}
   .tag h1{margin:0 0 1.4vh;font:900 6.4vh/0.9 "Big Shoulders Stencil Display",Impact,sans-serif;text-transform:uppercase;color:var(--hi);transition:color var(--t)}
-  .tag p{margin:0;font:600 2vh/1.35 "Barlow",sans-serif;max-width:22vw}
+  .tag p{margin:0;font:600 1.9vh/1.4 "Barlow",sans-serif;max-width:22vw}
   .looks{position:absolute;right:3vw;bottom:24vh;z-index:3;text-align:left}
   .looks small{display:block;font:700 1.4vh "Barlow Semi Condensed";letter-spacing:.12em;text-transform:uppercase;margin-bottom:1vh}
   .looks div{display:flex;flex-direction:column;gap:1vh}
@@ -42,7 +43,8 @@
     header img{height:3.4vh}
     .name{font-size:30vw;top:9vh}
     .tag{display:none}
-    .tag h1{font-size:3.6vh;margin-bottom:.6vh}
+    .tag b{display:inline-block;font:800 1.5vh "Barlow Semi Condensed";letter-spacing:.12em;text-transform:uppercase;background:var(--hi);color:var(--ink);padding:.6vh 1.4vh;border-radius:99px;margin-bottom:1.4vh;transition:background var(--t),color var(--t)}
+  .tag h1{font-size:3.6vh;margin-bottom:.6vh}
     .tag p{max-width:none;font-size:1.7vh}
     .rider{height:62vh;bottom:20.5vh}
     .looks{left:3vw;right:3vw;bottom:12.6vh}
@@ -61,19 +63,19 @@
   <header><img src="../logo_gold.svg" alt="Dirt Dash"><a href="https://play.dirtdashgame.com/">Play free</a></header>
   <div class="name" id="name"></div>
   <div class="rider" id="rider"></div>
-  <div class="tag"><h1 id="role"></h1><p id="line"></p></div>
+  <div class="tag"><b id="side"></b><h1 id="role"></h1><p id="line"></p></div>
   <div class="looks"><small>Pick a look</small><div id="looks"></div></div>
   <nav class="roster" id="roster"></nav>
 </div>
 <script>
-/* Words per rider: placeholders for the owner to rewrite. No dashes in game text. */
+/* Words per rider: from the campaign lore (trial/dpedia/lore.en.json, chapter 1). No dashes in game text. */
 const RIDERS = [
-  { id:'agent', name:'AGENT', role:'The new one', line:'Fresh off the boat with a hatchet and a plan.' },
-  { id:'ryder', name:'RYDER', role:'Born on two wheels', line:'If it has a throttle, he has already crashed it.' },
-  { id:'silas', name:'SILAS', role:'Counsel for the crown', line:'He reads the fine print. Then he rewrites it.' },
-  { id:'dez',   name:'DEZ',   role:'Sparks and steel', line:'Give him a torch and a night. You get a new truck.' },
-  { id:'sera',  name:'SERA',  role:'Fast and gone', line:'She never takes the same road home twice.' },
-  { id:'twins', name:'TWINS', role:'Two of a kind', line:'Red on the left. Black on the right. Trouble in both.' },
+  { id:'ryder', side:'The crew', name:'RYDER', role:'The runner', line:'A well known runner who escaped to Isla after a police raid took out most of his old crew. On a stormy night he came ashore to start a new crew with Dez.' },
+  { id:'dez',   side:'The crew', name:'DEZ',   role:'The welder', line:'An ex crewmate who moved to Isla to live a simple life as a welder. Bored of it, he brings you in to start overthrowing La Corona.' },
+  { id:'sera',  side:'The crew', name:'SERA',  role:'The rally driver', line:'A well respected rally driver whose EZ100 blew its motor. Family is everything to her, so she joins the fight against La Corona.' },
+  { id:'agent', side:'La Corona', name:'AGENT', role:'La Corona\'s agent', line:'The rancher in red and black. Her orders: find the crew that took out the twins. She watches from her hill.' },
+  { id:'silas', side:'La Corona', name:'SILAS', role:'The man behind the desk', line:'Feet up, giving La Corona its orders. He runs Isla Calavera.' },
+  { id:'twins', side:'La Corona', name:'TWINS', role:'La Corona\'s twins', line:'Red over black and black over red, in matching Mr Powers mega trucks. At the drop they ran down the Rangers and took the package.' },
 ];
 let LOOKS = {}, cur = { r:0, l:0 };
 const $ = (id) => document.getElementById(id);
@@ -87,7 +89,7 @@ function paint(hex){const [h,s,l]=rgb2hsl(hex2rgb(hex));const S=Math.max(18,Math
   document.documentElement.style.setProperty('--ink',`hsl(${h} ${Math.min(S,50)}% 9%)`);}
 function show(){
   const R = RIDERS[cur.r], L = (LOOKS[R.id]||[])[cur.l]; if(!L) return;
-  $('name').textContent = R.name; $('role').textContent = R.role; $('line').textContent = R.line; paint(L.hex);
+  $('name').textContent = R.name; $('side').textContent = R.side; $('role').textContent = R.role; $('line').textContent = R.line; paint(L.hex);
   const box=$('rider'), img=new Image(); img.src=`img/${R.id}_${L.id}.webp`; img.alt=`${R.name}, ${L.label}`; img.style.opacity=0;
   img.onload=()=>{box.appendChild(img);requestAnimationFrame(()=>{img.style.opacity=1;});
     [...box.children].slice(0,-1).forEach(o=>{o.style.opacity=0;setTimeout(()=>o.remove(),500);});};
